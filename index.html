@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELIMAR CREATES | Pines Kawaii</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES DE ESTILO --- */
+        :root {
+            --rosa-pastel: #ffe5ec;
+            --rosa-medio: #ffb3c6;
+            --rosa-oscuro: #ff85a1;
+            --fucsia-brillo: #f72585;
+            --blanco-nube: #fff0f5;
+            --texto-gris: #4a4a4a;
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background-color: var(--blanco-nube);
+            color: var(--texto-gris);
+            overflow-x: hidden;
+            background-image: radial-gradient(rgba(255, 182, 193, 0.4) 8%, transparent 8%);
+            background-size: 24px 24px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--rosa-oscuro);
+        }
+
+        /* --- ANIMACIÓN DE BRILLOS (SPARKLES) --- */
+        .sparkle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 0 10px #fff, 0 0 20px var(--rosa-medio), 0 0 30px var(--fucsia-brillo);
+            animation: volar 4s infinite ease-in-out;
+            opacity: 0.8;
+        }
+
+        @keyframes volar {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* --- HEADER / ENCABEZADO --- */
+        header {
+            background: linear-gradient(135deg, var(--rosa-pastel), var(--rosa-medio));
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            border-bottom: 5px dashed white;
+            box-shadow: 0 4px 15px rgba(255, 133, 161, 0.2);
+        }
+
+        .logo-container h1 {
+            font-size: 3rem;
+            color: white;
+            text-shadow: 3px 3px 0px var(--rosa-oscuro);
+            letter-spacing: 2px;
+            display: inline-block;
+        }
+
+        .logo-container p {
+            font-size: 1.2rem;
+            color: white;
+            margin-top: 10px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .sub-jp {
+            font-size: 1rem;
+            display: block;
+            color: var(--fucsia-brillo);
+            opacity: 0.9;
+        }
+
+        /* --- SECCIÓN DE PRODUCTOS (DINÁMICA) --- */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '✨ ぴん ✨';
+            display: block;
+            font-size: 1rem;
+            color: var(--rosa-medio);
+        }
+
+        .grid-pines {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .pin-card {
+            background: white;
+            border: 3px solid var(--rosa-pastel);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 0px var(--rosa-pastel);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pin-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 0px var(--rosa-medio);
+            border-color: var(--rosa-oscuro);
+        }
+
+        .pin-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: balanceo 3s infinite ease-in-out;
+        }
+
+        @keyframes balanceo {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .pin-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: var(--fucsia-brillo);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .btn-kawaii {
+            background: var(--rosa-oscuro);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--fucsia-brillo);
+            transition: all 0.1s ease;
+        }
+
+        .btn-kawaii:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0 transparent;
+        }
+
+        /* --- INFO / CONTACTO Y UBICACIÓN --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .info-grid { grid-template-columns: 1fr; }
+        }
+
+        .info-box {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            border: 3px dashed var(--rosa-medio);
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .info-box i-emoji {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .contact-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: white;
+            background-color: #25D366; /* Color WhatsApp */
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 0 #128C7E;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: var(--rosa-pastel);
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: var(--rosa-oscuro);
+            border-top: 3px dotted white;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sparkle-container"></div>
+
+    <header>
+        <div class="logo-container">
+            <h1>ELIMAR CREATES</h1>
+            <span class="sub-jp">エリマル クリエイツ ✨</span>
+            <p>Pines artesanales llenos de magia, brillos y amor 🌸</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">Nuestra Colección Catálogo</h2>
+        <div class="grid-pines" id="catalogo-pines">
+            </div>
+    </div>
+
+    <div class="container">
+        <div class="info-grid">
+            
+            <div class="info-box">
+                <span style="font-size: 2.5rem;">📍</span>
+                <h3>Ubicación</h3>
+                <p style="margin-top: 10px; color: var(--rosa-oscuro); font-weight: bold;">Pasaje - El Oro, Ecuador</p>
+                <p style="font-size: 0.9rem; margin-top: 5px;">¡Hacemos envíos con destellos a todo el país! 🚚💨</p>
+            </div>
+
+            <div class="info-box">
+                <span style="font-size: 2.5rem;">💖</span>
+                <h3>Contacto</h3>
+                <p style="margin-top: 10px;">¿Tienes un diseño en mente o quieres un pedido?</p>
+                <p style="font-weight: bold; font-size: 1.1rem; margin: 5px 0;">📱 0968244336</p>
+                <a href="https://wa.me/593968244336?text=¡Hola!%20Me%20encantan%20tus%20pines%20de%20Elimar%20Creates" target="_blank" class="contact-link">
+                    ¡Escríbeme por WhatsApp! 💬
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 ELIMAR CREATES - Hecho con amor y muchos brillitos ✨ | Pasaje, Ecuador</p>
+    </footer>
+
+    <script>
+        // 1. Base de datos dinámica interna para los Pines
+        const pinesData = [
+            { nombre: "Pin Sakura Mágico", precio: "$3.50", emoji: "🌸", tag: "Popular" },
+            { nombre: "Gatito Ramen", precio: "$4.00", emoji: "🐱🍜", tag: "Cute" },
+            { nombre: "Brillo Estelar Kawaii", precio: "$3.00", emoji: "⭐✨", tag: "Brilloso" },
+            { nombre: "Boba Tea Love", precio: "$3.75", emoji: "🧋", tag: "Nuevo" }
+        ];
+
+        // 2. Cargar los pines dinámicamente en el HTML
+        const catalogo = document.getElementById('catalogo-pines');
+        
+        pinesData.forEach(pin => {
+            const card = document.createElement('div');
+            card.className = 'pin-card';
+            card.innerHTML = `
+                <span class="pin-icon">${pin.emoji}</span>
+                <h3>${pin.nombre}</h3>
+                <p class="price">${pin.price}</p>
+                <button class="btn-kawaii" onclick="ordenarPin('${pin.nombre}')">¡Lo quiero! ✨</button>
+            `;
+            catalogo.appendChild(card);
+        });
+
+        // 3. Función dinámica al hacer clic en los botones
+        function ordenarPin(nombrePin) {
+            alert(`¡Yaaay! 💕 Has elegido el "${nombrePin}". Te redirigiremos para procesar tu pedido con brillitos.`);
+            window.open(`https://wa.me/593968244336?text=¡Hola!%20Quiero%20ordenar%20el%20pin:%20${encodeURIComponent(nombrePin)}`, '_blank');
+        }
+
+        // 4. Generador automático de Brillos flotantes de fondo (Efecto Mágico)
+        const sparkleContainer = document.getElementById('sparkle-container');
+        
+        function crearBrillo() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            
+            // Tamaños y posiciones aleatorias
+            const size = Math.random() * 8 + 4;
+            sparkle.style.width = `${size}px`;
+            sparkle.style.height = `${size}px`;
+            sparkle.style.left = `${Math.random() * 100}vw`;
+            
+            // Variación de velocidad
+            sparkle.style.animationDuration = `${Math.random() * 3 + 3}s`;
+            
+            sparkleContainer.appendChild(sparkle);
+            
+            // Eliminar la burbuja/brillo después de que termine la animación
+            setTimeout(() => {
+                sparkle.remove();
+            }, 6000);
+        }
+
+        // Crear un brillo cada 600 milisegundos
+        setInterval(crearBrillo, 600);
+    </script>
+</body>
+</html>
